@@ -1,18 +1,25 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import About from './pages/About.js'
+import Footer from './components/Footer.js'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <Navbar />
-      <Hero />
+
+      <main id="main-content">
+        <Hero />
+        <About />
+      </main>
+
+      <Footer />
     </>
   )
 }

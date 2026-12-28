@@ -1,0 +1,544 @@
+.about-company {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 108px 0 116px;
+  background-color: #0a0a0a;
+  color: #f4f4f4;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.about-company *,
+.about-company *::before,
+.about-company *::after {
+  box-sizing: border-box;
+}
+
+/* Top-right floating 3D metallic coil */
+.about-company__coil {
+  position: absolute;
+  top: 44px;
+  right: 56px;
+  width: 138px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  animation: ac-float-vertical 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Bottom-left peeking ribbed 3D dome */
+.about-company__ribbed-dome {
+  position: absolute;
+  left: -26px;
+  bottom: -24px;
+  width: 215px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+}
+
+.about-company__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.about-company__grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.08fr) minmax(320px, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+
+/* ============================================================
+   Left Column — Split Half-Circle Collage & Experience Counter
+   ============================================================ */
+.about-company__media {
+  position: relative;
+  padding: 12px 0 0;
+}
+
+/* Large circular warm golden glow centered over the collage & 30+ area */
+.about-company__glow {
+  position: absolute;
+  left: 42%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(252, 219, 103, 0.3) 0%,
+      rgba(218, 184, 78, 0.2) 32%,
+      rgba(130, 110, 48, 0.14) 50%,
+      rgba(51, 45, 22, 0.08) 64%,
+      rgba(10, 10, 10, 0) 76%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-company__collage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 28px;
+  align-items: start;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Left Half-Circle with true offset golden crescent shape */
+.about-company__left-half {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 2;
+  margin-top: 12px;
+  border-radius: 999px 0 0 999px;
+  overflow: visible;
+}
+
+.about-company__left-arc {
+  position: absolute;
+  top: -12px;
+  bottom: -2px;
+  left: -26px;
+  right: 12px;
+  border-radius: 999px 0 0 999px;
+  background-color: #fcdb67;
+  box-shadow: -14px 0 54px rgba(252, 219, 103, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.about-company__left-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 999px 0 0 999px;
+  overflow: hidden;
+  background-color: #141009;
+  z-index: 2;
+}
+
+/* Right Half-Circle column (badge + shifted down photo + matte dark crescent) */
+.about-company__right-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+/* Yellow pill badge + 3 small golden burst rays */
+.about-company__badge-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 42px 0;
+  z-index: 3;
+}
+
+.about-company__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 28px;
+  border-radius: 999px;
+  background-color: #fcdb67;
+  color: #111111;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.about-company__badge-rays {
+  position: absolute;
+  top: -21px;
+  right: -18px;
+  width: 24px;
+  height: 22px;
+  color: #fcdb67;
+  pointer-events: none;
+}
+
+.about-company__right-half {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 2;
+  overflow: visible;
+}
+
+/* Offset darker matte charcoal crescent behind the right photo */
+.about-company__right-arc {
+  position: absolute;
+  top: -12px;
+  bottom: -6px;
+  left: 14px;
+  right: -42px;
+  border-radius: 0 999px 999px 0;
+  background-color: #121212;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.about-company__right-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0 999px 999px 0;
+  overflow: hidden;
+  background-color: #181818;
+  z-index: 2;
+}
+
+.about-company__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-company__photo--glass {
+  filter: saturate(1.24) brightness(1.06) contrast(1.06) sepia(0.12);
+}
+
+.about-company__photo--team {
+  object-position: center 22%;
+  filter: contrast(1.04) saturate(1.08);
+}
+
+/* Experience row tucked beneath left half-circle */
+.about-company__experience {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: -56px 0 0 max(0px, calc(50% - 310px));
+  position: relative;
+  z-index: 4;
+}
+
+.about-company__curly-arrow {
+  display: block;
+  width: 54px;
+  height: auto;
+  flex-shrink: 0;
+  transform: translateY(-20px);
+  animation: ac-float-arrow 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.about-company__exp-number {
+  margin: 0;
+  color: #fcdb67;
+  font-size: clamp(2.85rem, 4.4vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.about-company__exp-label {
+  margin: 0;
+  color: #f0f0f0;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   Right Column — Heading, Accent Copy, Features & CTA
+   ============================================================ */
+.about-company__content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+}
+
+.about-company__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: #f5f5f5;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.about-company__eyebrow-icon {
+  color: #fcdb67;
+  flex-shrink: 0;
+  transform-origin: center;
+  animation: ac-spin-slow 6s linear infinite;
+  will-change: transform;
+}
+
+.about-company__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.95rem, 3.4vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.about-company__description {
+  margin: 28px 0 0;
+  padding-left: 22px;
+  border-left: 2px solid #fcdb67;
+  color: #a9a9ac;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.72;
+  max-width: 440px;
+}
+
+.about-company__features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.about-company__feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-company__feature-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  color: #fcdb67;
+}
+
+.about-company__feature-title {
+  margin: 0;
+  color: #f4f4f4;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Primary pill button ("More About Us" + dark circular dotted badge) */
+.about-company__cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 38px;
+  padding: 6px 6px 6px 26px;
+  border: 1px solid #fcdb67;
+  border-radius: 999px;
+  background-color: #fcdb67;
+  color: #111111;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.32s ease, border-color 0.32s ease, transform 0.25s ease;
+}
+
+.about-company__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #0e0e0f;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.about-company__cta>span {
+  position: relative;
+  z-index: 1;
+}
+
+.about-company__cta-dot-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #0e0e0f;
+  color: #ffffff;
+  transition:
+    background-color 0.32s ease,
+    color 0.32s ease,
+    transform 0.32s ease;
+}
+
+.about-company__cta:hover,
+.about-company__cta:focus-visible {
+  color: #ffffff;
+  border-color: #fcdb67;
+  /* transform: translateY(-2px); */
+  outline: none;
+}
+
+.about-company__cta:hover::before,
+.about-company__cta:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.about-company__cta:hover .about-company__cta-dot-circle,
+.about-company__cta:focus-visible .about-company__cta-dot-circle {
+  background-color: #fcdb67;
+  color: #111111;
+  transform: rotate(90deg);
+}
+
+/* ============================================================
+   Gentle Up-and-Down Floating Animations
+   ============================================================ */
+@keyframes ac-float-vertical {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes ac-float-arrow {
+
+  0%,
+  100% {
+    transform: translateY(-20px);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes ac-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .about-company__coil,
+  .about-company__curly-arrow,
+  .about-company__eyebrow-icon {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Responsive Breakpoints
+   ============================================================ */
+@media (max-width: 1024px) {
+  .about-company {
+    padding: 84px 0 92px;
+  }
+
+  .about-company__grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .about-company__glow {
+    left: 44%;
+    top: 50%;
+    width: 560px;
+    height: 560px;
+    transform: translate(-50%, -50%);
+  }
+
+  .about-company__content {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .about-company__experience {
+    display: flex;
+    justify-content: center;
+    margin: 28px auto 0;
+  }
+
+  .about-company__curly-arrow {
+    transform: translateY(-6px);
+    animation-name: ac-float-vertical;
+  }
+
+  .about-company__coil {
+    width: 120px;
+    top: 24px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-company {
+    padding: 64px 0 76px;
+  }
+
+  .about-company__container {
+    padding: 0 20px;
+  }
+
+  .about-company__collage {
+    column-gap: 16px;
+    max-width: 340px;
+  }
+
+  .about-company__left-arc {
+    left: -14px;
+    top: -8px;
+    right: 8px;
+  }
+
+  .about-company__right-arc {
+    left: 10px;
+    right: -20px;
+    top: -8px;
+  }
+
+  .about-company__badge {
+    padding: 8px 16px;
+    font-size: 12.5px;
+  }
+
+  .about-company__badge-wrap {
+    margin-bottom: 22px;
+  }
+
+  .about-company__features {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-company__coil {
+    width: 88px;
+    top: 16px;
+    right: 12px;
+  }
+
+  .about-company__ribbed-dome {
+    width: 150px;
+  }
+}
