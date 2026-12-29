@@ -399,3 +399,27 @@
     padding: 32px 22px;
   }
 }
+
+@media (max-width: 380px) {
+  .navbar-container {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .navbar-logo-link {
+    padding: 4px 8px;
+  }
+
+  .navbar-logo {
+    height: 24px;
+  }
+
+  .navbar-actions {
+    gap: 10px;
+  }
+
+  .navbar-cta {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
