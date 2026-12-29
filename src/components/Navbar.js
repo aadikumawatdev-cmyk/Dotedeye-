@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react'
 import logo from '../assets/dotedeye-logo.png'
 import './Navbar.css'
@@ -5,12 +6,12 @@ import './Navbar.css'
 const h = React.createElement
 
 const NAV_ITEMS = [
-  { label: 'HOME', href: '#home' },
-  { label: 'PAGES', href: '#pages' },
-  { label: 'PROJECTS', href: '#projects' },
-  { label: 'SERVICES', href: '#services' },
-  { label: 'About Us', href: '#about' },
-  { label: 'CONTACT', href: '#contact' },
+  { label: 'HOME', href: '/' },
+  { label: 'PAGES', href: '/#pages' },
+  { label: 'PROJECTS', href: '/#projects' },
+  { label: 'SERVICES', href: '/#services' },
+  { label: 'About Us', href: '/about' },
+  { label: 'CONTACT', href: '/#contact' },
 ]
 
 function ArrowIcon() {
@@ -53,7 +54,7 @@ function Navbar() {
         { className: 'navbar-container', 'aria-label': 'Main navigation' },
         h(
           'a',
-          { href: '#home', className: 'navbar-logo-link' },
+          { href: '/', className: 'navbar-logo-link' },
           h('img', {
             src: logo,
             alt: 'Dotedeye Web Technology Pvt Ltd',
@@ -76,7 +77,7 @@ function Navbar() {
           { className: 'navbar-actions' },
           h(
             'a',
-            { href: '#quote', className: 'navbar-cta' },
+            { href: '/#quote', className: 'navbar-cta' },
             h('span', null, 'Get a quote'),
             h(ArrowIcon)
           ),
@@ -158,7 +159,7 @@ function Navbar() {
         h(
           'a',
           {
-            href: '#quote',
+            href: '/#quote',
             className: 'navbar-cta side-panel-cta',
             onClick: closePanel,
           },
