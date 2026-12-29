@@ -7,7 +7,8 @@
   position: relative;
   background-color: #000000;
   color: #ffffff;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   padding-top: 24px;
   box-sizing: border-box;
   margin-top: -80px;
@@ -207,6 +208,7 @@
   line-height: 0.95;
   letter-spacing: 0.03em;
   color: #ffffff;
+  -webkit-text-stroke: 2px #fcdb66;
   text-transform: uppercase;
   text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
 }
@@ -285,7 +287,7 @@
   padding: 18px 0;
   transform: rotate(-1.4deg);
   margin-top: -14px;
-  margin-bottom: 18px;
+  margin-bottom: -32px;
   z-index: 4;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
@@ -360,6 +362,25 @@
     width: 140px;
     height: 148px;
     right: 6%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-section {
+    padding-top: 0;
+    min-height: 540px;
+  }
+
+  .hero-container {
+    padding-top: 8px;
+  }
+
+  .hero-center {
+    min-height: 500px;
+  }
+
+  .hero-portrait {
+    height: 490px;
   }
 }
 
@@ -484,5 +505,37 @@
 
   .hero-marquee-item {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-container {
+    padding: 10px 12px 0;
+  }
+
+  .hero-center {
+    min-height: 250px;
+  }
+
+  .hero-portrait {
+    height: 240px;
+  }
+
+  .hero-title-outline {
+    font-size: 30px;
+  }
+
+  .hero-title-solid {
+    font-size: 34px;
+  }
+
+  .hero-learn-btn {
+    font-size: 14px;
+    padding: 6px 6px 6px 18px;
+  }
+
+  .hero-marquee-item {
+    font-size: 14px;
+    gap: 20px;
   }
 }
