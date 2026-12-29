@@ -18,9 +18,9 @@
 /* Top-right floating 3D metallic coil */
 .about-company__coil {
   position: absolute;
-  top: 44px;
-  right: 56px;
-  width: 138px;
+  top: 28px;
+  right: 72px;
+  width: 126px;
   height: auto;
   pointer-events: none;
   z-index: 1;
@@ -28,22 +28,10 @@
   will-change: transform;
 }
 
-/* Bottom-left peeking ribbed 3D dome */
-.about-company__ribbed-dome {
-  position: absolute;
-  left: -26px;
-  bottom: -24px;
-  width: 215px;
-  height: auto;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.92;
-}
-
 .about-company__container {
   position: relative;
   z-index: 2;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -51,7 +39,7 @@
 .about-company__grid {
   display: grid;
   grid-template-columns: minmax(340px, 1.08fr) minmax(320px, 1fr);
-  gap: 64px;
+  gap: 100px;
   align-items: center;
 }
 
@@ -90,8 +78,15 @@
   grid-template-columns: 1fr 1fr;
   column-gap: 28px;
   align-items: start;
-  max-width: 520px;
+  max-width: 540px;
   margin: 0 auto;
+}
+
+.about-company__left-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 /* Left Half-Circle with true offset golden crescent shape */
@@ -99,7 +94,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 2;
-  margin-top: 12px;
+  margin-top: 8px;
   border-radius: 999px 0 0 999px;
   overflow: visible;
 }
@@ -218,33 +213,39 @@
   filter: contrast(1.04) saturate(1.08);
 }
 
-/* Experience row tucked beneath left half-circle */
+/* Experience row cleanly aligned beneath left half-circle */
 .about-company__experience {
+  position: relative;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  margin: -56px 0 0 max(0px, calc(50% - 310px));
-  position: relative;
-  z-index: 4;
+  margin: 26px 0 0;
+  padding-right: 4px;
+  white-space: nowrap;
 }
 
 .about-company__curly-arrow {
   display: block;
-  width: 54px;
+  width: 50px;
   height: auto;
   flex-shrink: 0;
-  transform: translateY(-20px);
+  transform: translateY(-22px);
   animation: ac-float-arrow 3.8s ease-in-out infinite;
   will-change: transform;
 }
 
 .about-company__exp-number {
   margin: 0;
+  min-width: 2.35ch;
   color: #fcdb67;
-  font-size: clamp(2.85rem, 4.4vw, 3.85rem);
+  /* font-size: clamp(3.1rem, 4.7vw, 4.25rem); */
+  font-size: 80px;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .about-company__exp-label {
@@ -262,6 +263,8 @@
   position: relative;
   z-index: 2;
   max-width: 520px;
+  align-self: start;
+  padding-top: 38px;
 }
 
 .about-company__eyebrow {
@@ -270,7 +273,7 @@
   gap: 8px;
   margin: 0 0 18px;
   color: #f5f5f5;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
@@ -286,7 +289,8 @@
 .about-company__title {
   margin: 0;
   color: #ffffff;
-  font-size: clamp(1.95rem, 3.4vw, 2.9rem);
+  /* font-size: clamp(1.95rem, 3.4vw, 2.9rem); */
+  font-size: clamp(42px, 3.4vw, 42px);
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.025em;
@@ -294,13 +298,13 @@
 
 .about-company__description {
   margin: 28px 0 0;
-  padding-left: 22px;
+  padding-left: 44px;
   border-left: 2px solid #fcdb67;
   color: #a9a9ac;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.72;
-  max-width: 440px;
+  /* max-width: 440px; */
 }
 
 .about-company__features {
@@ -326,7 +330,7 @@
 .about-company__feature-title {
   margin: 0;
   color: #f4f4f4;
-  font-size: 15.5px;
+  font-size: 17.5px;
   font-weight: 500;
   line-height: 1.35;
 }
@@ -340,12 +344,12 @@
   align-items: center;
   gap: 18px;
   margin-top: 38px;
-  padding: 6px 6px 6px 26px;
+  padding: 7px 7px 7px 30px;
   border: 1px solid #fcdb67;
   border-radius: 999px;
   background-color: #fcdb67;
   color: #111111;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 500;
   text-decoration: none;
   transition: color 0.32s ease, border-color 0.32s ease, transform 0.25s ease;
@@ -371,8 +375,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background-color: #0e0e0f;
   color: #ffffff;
@@ -421,11 +425,11 @@
 
   0%,
   100% {
-    transform: translateY(-20px);
+    transform: translateY(-22px);
   }
 
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-9px);
   }
 }
 
@@ -472,16 +476,15 @@
   .about-company__content {
     max-width: 640px;
     margin: 0 auto;
+    padding-top: 0;
   }
 
   .about-company__experience {
-    display: flex;
-    justify-content: center;
-    margin: 28px auto 0;
+    margin: 22px 0 0;
   }
 
   .about-company__curly-arrow {
-    transform: translateY(-6px);
+    transform: translateY(-10px);
     animation-name: ac-float-vertical;
   }
 
@@ -503,7 +506,25 @@
 
   .about-company__collage {
     column-gap: 16px;
-    max-width: 340px;
+    max-width: 360px;
+  }
+
+  .about-company__experience {
+    gap: 8px;
+    margin-top: 18px;
+    padding-right: 0;
+  }
+
+  .about-company__curly-arrow {
+    width: 34px;
+  }
+
+  .about-company__exp-number {
+    font-size: 2.35rem;
+  }
+
+  .about-company__exp-label {
+    font-size: 12px;
   }
 
   .about-company__left-arc {
@@ -536,9 +557,5 @@
     width: 88px;
     top: 16px;
     right: 12px;
-  }
-
-  .about-company__ribbed-dome {
-    width: 150px;
   }
 }

@@ -1,7 +1,7 @@
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import About from './pages/About.js'
+import About from './pages/About page/About.js'
 import Footer from './components/Footer.js'
 import './App.css'
 

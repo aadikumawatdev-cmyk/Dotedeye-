@@ -1,13 +1,14 @@
 import { createElement as h } from 'react'
-import aboutHeroBg from '../assets/about-hero-bg.jpg'
-import AboutCompany from '../components/AboutCompany.js'
+import aboutHeroBg from '../../assets/about-hero-bg.jpg'
+import AboutCompany from '../../components/AboutCompany.js'
+import ServicesSection from '../../components/ServicesSection.js'
 import {
   SITE_NAME,
   SITE_URL,
   buildBreadcrumbSchema,
   buildOrganizationSchema,
   usePageSeo,
-} from '../utils/seo.js'
+} from '../../utils/seo.js'
 import './About.css'
 
 const ABOUT_DESCRIPTION =
@@ -64,8 +65,8 @@ function About() {
   usePageSeo(ABOUT_SEO_CONFIG)
 
   return h(
-    'main',
-    { id: 'main-content', className: 'about-page' },
+    'div',
+    { id: 'about', className: 'about-page' },
     h(
       'section',
       {
@@ -125,6 +126,7 @@ function About() {
     ),
 
     h(AboutCompany, null),
+    h(ServicesSection, null),
   )
 }
 
