@@ -1,6 +1,6 @@
 
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
+import HomePage from './pages/homepage/homepage'
 import About from './pages/About.js'
 import Footer from './components/Footer.js'
 import './App.css'
@@ -8,15 +8,15 @@ import './App.css'
 function App() {
   return (
     <>
-      <a href="#main-content" className="skip-link">
+      {/* <a href="#main-content" className="skip-link">
         Skip to main content
-      </a>
+      </a> */}
 
       <Navbar />
 
       <main id="main-content">
-        <Hero />
-        <About />
+        <HomePage />
+        {/* <About /> */}
       </main>
 
       <Footer />
