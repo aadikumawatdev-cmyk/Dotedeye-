@@ -1,15 +1,37 @@
 .navbar {
-  /* background-color: #000000; */
+  background-color: #000000;
   color: #ffffff;
   width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
   position: sticky;
   top: 0;
   z-index: 1000;
-  /* border-bottom: 1px solid rgba(255, 255, 255, 0.08); */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.navbar.scrolled {
+  max-width: 1340px;
+  width: calc(100% - 32px);
+  top: 14px;
+  background-color: rgba(22, 22, 22, 0.92);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 .navbar-container {
   /* background-color: #911d1d; */
+  background: transparent;
   max-width: 1700px;
   margin: 0 auto;
   padding: 16px 32px;

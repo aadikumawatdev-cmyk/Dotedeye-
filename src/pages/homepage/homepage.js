@@ -6,6 +6,7 @@ import brandSimpligo from '../../assets/brand-simpligo.png'
 import brandGitlab from '../../assets/brand-gitlab.png'
 import brandDarkhorse from '../../assets/brand-darkhorse.png'
 import aboutDirector from '../../assets/about-director.png'
+import awardWreath from '../../assets/award-wreath.png'
 import './homepage.css'
 
 const h = React.createElement
@@ -16,6 +17,33 @@ const BRAND_LOGOS = [
   { src: brandAirbnb, alt: 'Airbnb' },
   { src: brandSimpligo, alt: 'SimpliGO' },
   { src: brandGitlab, alt: 'GitLab' },
+]
+
+const EXPERTS = [
+  {
+    name: 'Anjelina Watson',
+    role: 'Digital Marketer',
+    image:
+      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    name: 'David T. Larner',
+    role: 'SEO Specialist',
+    image:
+      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    name: 'Sophia Chen',
+    role: 'Performance Lead',
+    image:
+      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    name: 'Marcus Vance',
+    role: 'Technical SEO Head',
+    image:
+      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
+  },
 ]
 
 const SERVICES = [
@@ -260,6 +288,63 @@ function HomePage() {
   const safeSlide = Math.min(activeSlide, maxOffset)
   const brandsRef = useRef(null)
   const dragState = useRef({ isDown: false, startX: 0, scrollLeft: 0 })
+  const expertsRef = useRef(null)
+  const expertsDragState = useRef({ isDown: false, startX: 0, scrollLeft: 0 })
+  const countersRef = useRef(null)
+  const [counts, setCounts] = useState({ projects: 0, brands: 0 })
+  const hasAnimatedCounts = useRef(false)
+
+  useEffect(() => {
+    const el = countersRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !hasAnimatedCounts.current) {
+          hasAnimatedCounts.current = true
+          const duration = 1500
+          const start = performance.now()
+          const step = (now) => {
+            const progress = Math.min((now - start) / duration, 1)
+            const eased = 1 - Math.pow(1 - progress, 3)
+            setCounts({
+              projects: Math.round(160 * eased),
+              brands: Math.round(110 * eased),
+            })
+            if (progress < 1) requestAnimationFrame(step)
+          }
+          requestAnimationFrame(step)
+        }
+      },
+      { threshold: 0.3 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const handleExpertsMouseDown = (e) => {
+    const el = expertsRef.current
+    if (!el) return
+    expertsDragState.current = {
+      isDown: true,
+      startX: e.pageX - el.offsetLeft,
+      scrollLeft: el.scrollLeft,
+    }
+    el.classList.add('dragging')
+  }
+
+  const handleExpertsMouseUpOrLeave = () => {
+    expertsDragState.current.isDown = false
+    if (expertsRef.current) expertsRef.current.classList.remove('dragging')
+  }
+
+  const handleExpertsMouseMove = (e) => {
+    const el = expertsRef.current
+    if (!expertsDragState.current.isDown || !el) return
+    e.preventDefault()
+    const x = e.pageX - el.offsetLeft
+    const walk = (x - expertsDragState.current.startX) * 1.4
+    el.scrollLeft = expertsDragState.current.scrollLeft - walk
+  }
 
   const handleBrandsMouseDown = (e) => {
     const el = brandsRef.current
@@ -566,6 +651,228 @@ function HomePage() {
             h('span', { className: 'statement-word' }, 'AND'),
             ' ',
             h('span', { className: 'statement-word' }, 'TEAMWORK')
+          )
+        )
+      )
+    ),
+    h(
+      'section',
+      { className: 'experts-section', id: 'experts' },
+      h(
+        'div',
+        { className: 'experts-container' },
+        h(
+          'div',
+          { className: 'experts-left' },
+          h(
+            'div',
+            { className: 'services-eyebrow' },
+            h(EyebrowAsterisk),
+            h('span', null, 'Our Experts')
+          ),
+          h(
+            'h2',
+            { className: 'experts-heading' },
+            'Creative Minds Who Make',
+            h('br'),
+            'Growth Happen'
+          ),
+          h(
+            'p',
+            { className: 'experts-desc' },
+            'Behind every campaign is a dedicated team of SEO strategists, performance marketers, and creative thinkers turning search intent into measurable revenue.'
+          ),
+          h(
+            'div',
+            { ref: countersRef, className: 'experts-counters' },
+            h(
+              'div',
+              { className: 'experts-counter-item' },
+              h('p', { className: 'experts-counter-value' }, `${counts.projects}k+`),
+              h('p', { className: 'experts-counter-label' }, 'Successful Project')
+            ),
+            h(
+              'div',
+              { className: 'experts-counter-item' },
+              h('p', { className: 'experts-counter-value' }, `${counts.brands}k+`),
+              h('p', { className: 'experts-counter-label' }, 'Brand Globality')
+            )
+          )
+        ),
+        h(
+          'div',
+          {
+            ref: expertsRef,
+            className: 'experts-slider',
+            'aria-label': 'Our experts slider',
+            onMouseDown: handleExpertsMouseDown,
+            onMouseUp: handleExpertsMouseUpOrLeave,
+            onMouseLeave: handleExpertsMouseUpOrLeave,
+            onMouseMove: handleExpertsMouseMove,
+          },
+          h(
+            'div',
+            { className: 'experts-track' },
+            EXPERTS.map((expert) =>
+              h(
+                'article',
+                { key: expert.name, className: 'expert-card' },
+                h(
+                  'div',
+                  { className: 'expert-card-img-wrap' },
+                  h('img', {
+                    src: expert.image,
+                    alt: expert.name,
+                    className: 'expert-card-img',
+                    draggable: false,
+                  }),
+                  h(
+                    'div',
+                    { className: 'expert-social-stack' },
+                    h(
+                      'a',
+                      { href: '#facebook', className: 'expert-social-link', 'aria-label': 'Facebook' },
+                      h(
+                        'svg',
+                        { viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' },
+                        h('path', {
+                          d: 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z',
+                        })
+                      )
+                    ),
+                    h(
+                      'a',
+                      { href: '#twitter', className: 'expert-social-link', 'aria-label': 'Twitter' },
+                      h(
+                        'svg',
+                        { viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' },
+                        h('path', {
+                          d: 'M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z',
+                        })
+                      )
+                    ),
+                    h(
+                      'a',
+                      { href: '#instagram', className: 'expert-social-link', 'aria-label': 'Instagram' },
+                      h(
+                        'svg',
+                        {
+                          viewBox: '0 0 24 24',
+                          fill: 'none',
+                          stroke: 'currentColor',
+                          strokeWidth: '2',
+                          'aria-hidden': 'true',
+                        },
+                        h('rect', { x: '2', y: '2', width: '20', height: '20', rx: '5', ry: '5' }),
+                        h('path', { d: 'M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z' }),
+                        h('line', { x1: '17.5', y1: '6.5', x2: '17.51', y2: '6.5' })
+                      )
+                    )
+                  ),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'expert-share-btn',
+                      'aria-label': `Share ${expert.name} profile`,
+                    },
+                    h(
+                      'svg',
+                      { viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true' },
+                      h('circle', { cx: '18', cy: '5', r: '3', fill: '#111111' }),
+                      h('circle', { cx: '6', cy: '12', r: '3', fill: '#111111' }),
+                      h('circle', { cx: '18', cy: '19', r: '3', fill: '#111111' }),
+                      h('path', {
+                        d: 'M8.59 13.51L15.42 17.49M15.41 6.51L8.59 10.49',
+                        stroke: '#111111',
+                        strokeWidth: '2',
+                      })
+                    )
+                  )
+                ),
+                h(
+                  'div',
+                  { className: 'expert-card-body' },
+                  h('h3', { className: 'expert-card-name' }, expert.name),
+                  h(
+                    'p',
+                    { className: 'expert-card-role' },
+                    h('span', { className: 'expert-role-line' }),
+                    expert.role
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    ),
+    h(
+      'section',
+      { className: 'quality-section', id: 'quality' },
+      h('img', {
+        src: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80',
+        alt: 'Digital marketing team collaborating on strategy',
+        className: 'quality-bg-img',
+      }),
+      h('div', { className: 'quality-bg-overlay', 'aria-hidden': 'true' }),
+      h(
+        'div',
+        { className: 'quality-container' },
+        h(
+          'div',
+          { className: 'quality-card' },
+          h(
+            'div',
+            { className: 'quality-card-top' },
+            h(
+              'div',
+              { className: 'quality-award-left' },
+              h('span', { className: 'quality-w-mark' }, 'W.'),
+              h(
+                'div',
+                { className: 'quality-award-text' },
+                h('span', null, 'BEST AWARD WINNER'),
+                h('span', null, 'DIGITAL AGENCY')
+              )
+            ),
+            h('img', {
+              src: awardWreath,
+              alt: 'Award winner laurel wreath',
+              className: 'quality-wreath-icon',
+            })
+          ),
+          h(
+            'h2',
+            { className: 'quality-card-heading' },
+            'We Believe In Quality,',
+            h('br'),
+            'Not Quantity'
+          ),
+          h(
+            'ul',
+            { className: 'quality-card-list' },
+            h('li', null, '+ Data-Driven SEO'),
+            h('li', null, '+ Client Focused'),
+            h('li', null, '+ Award Winning')
+          ),
+          h(
+            'a',
+            { href: '#services', className: 'quality-discover-wrap' },
+            h('span', { className: 'quality-discover-btn' }, 'Discover More'),
+            h(
+              'span',
+              { className: 'quality-discover-arrow', 'aria-hidden': 'true' },
+              h(
+                'svg',
+                { viewBox: '0 0 16 16', fill: 'none' },
+                h('path', {
+                  d: 'M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5',
+                  stroke: 'currentColor',
+                  strokeWidth: '2',
+                })
+              )
+            )
           )
         )
       )
