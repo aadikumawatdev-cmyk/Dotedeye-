@@ -1,0 +1,484 @@
+.services-section {
+  position: relative;
+  width: 100%;
+  padding: 56px 44px 96px;
+  background-color: #0a0a0a;
+  color: #f4f4f4;
+  text-align: left;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.services-section *,
+.services-section *::before,
+.services-section *::after {
+  box-sizing: border-box;
+}
+
+/* Rounded dark container card bridging below AboutCompany */
+.services-section__panel {
+  position: relative;
+  max-width: 1760px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 86px 76px 64px;
+  background-color: #121210;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+}
+
+/* 3D ribbed dark wave sphere PNG straddling viewport left edge & panel corner */
+.services-section__sphere {
+  position: absolute;
+  top: -130px;
+  left: -82px;
+  width: 350px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  z-index: 5;
+  transform-origin: center;
+  animation: svc-spin-slow 20s linear infinite;
+  will-change: transform;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.72));
+}
+
+/* Subtle geometric wireframe polyhedron decoration (top-right) */
+.services-section__wireframe {
+  position: absolute;
+  top: -22px;
+  right: -50px;
+  width: 300px;
+  height: 249px;
+  color: #ffffff;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-top-right-radius: 20px;
+}
+
+.services-section__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   Header Row (Eyebrow + Inline-Pill Headline | Copy + Button)
+   ============================================================ */
+.services-section__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.85fr);
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 52px;
+}
+
+.services-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 14px;
+  color: #f4f4f4;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.services-section__eyebrow-icon {
+  color: #fcdb67;
+  flex-shrink: 0;
+  transform-origin: center;
+  animation: svc-spin-slow 6s linear infinite;
+  will-change: transform;
+}
+
+.services-section__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.95rem, 3.35vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+
+.services-section__title-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.services-section__title-pill {
+  display: inline-block;
+  width: clamp(92px, 9.2vw, 128px);
+  height: clamp(34px, 3.5vw, 46px);
+  border-radius: 999px;
+  object-fit: cover;
+  vertical-align: middle;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.services-section__title-pill--accent {
+  background:
+    radial-gradient(circle at 22% 55%, rgba(252, 219, 103, 0.75) 0%, transparent 48%),
+    radial-gradient(circle at 76% 45%, rgba(249, 115, 22, 0.65) 0%, transparent 52%),
+    linear-gradient(115deg, #2a2417 0%, #3d3321 50%, #1c1916 100%);
+}
+
+.services-section__header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: end;
+  max-width: 300px;
+}
+
+.services-section__subtitle {
+  margin: 0 0 22px;
+  color: #96969a;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* Primary pill button matching More About Us hover sweep */
+.services-section__cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 7px 7px 7px 30px;
+  border: 1px solid #fcdb67;
+  border-radius: 999px;
+  background-color: #fcdb67;
+  color: #111111;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.32s ease, border-color 0.32s ease, transform 0.25s ease;
+}
+
+.services-section__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #0e0e0f;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.services-section__cta>span {
+  position: relative;
+  z-index: 1;
+}
+
+.services-section__cta-dot-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #0e0e0f;
+  color: #ffffff;
+  transition:
+    background-color 0.32s ease,
+    color 0.32s ease,
+    transform 0.32s ease;
+}
+
+.services-section__cta:hover,
+.services-section__cta:focus-visible {
+  color: #ffffff;
+  border-color: #fcdb67;
+  /* transform: translateY(-2px); */
+  outline: none;
+}
+
+.services-section__cta:hover::before,
+.services-section__cta:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.services-section__cta:hover .services-section__cta-dot-circle,
+.services-section__cta:focus-visible .services-section__cta-dot-circle {
+  background-color: #fcdb67;
+  color: #111111;
+  transform: rotate(90deg);
+}
+
+/* ============================================================
+   4-Column Smooth Sliding Services Swiper
+   ============================================================ */
+.services-section__grid {
+  --svc-visible: 4;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.services-section__grid:active {
+  cursor: grabbing;
+}
+
+.services-section__track {
+  display: flex;
+  transform: translateX(calc(-1 * var(--svc-active, 0) * (100% / var(--svc-visible))));
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.services-card {
+  position: relative;
+  flex: 0 0 calc(100% / var(--svc-visible));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px 36px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: transparent;
+  text-align: center;
+  transition: background-color 0.28s ease;
+}
+
+.services-card:last-child {
+  border-right: none;
+}
+
+.services-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background-color: #fcdb67;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.services-card:hover,
+.services-card--active {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.services-card:hover::after,
+.services-card--active::after {
+  transform: scaleX(1);
+}
+
+.services-card__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.services-card__img-wrap {
+  width: min(100%, 204px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #1c1c1f;
+}
+
+.services-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.03);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.services-card:hover .services-card__img,
+.services-card--active .services-card__img {
+  transform: scale(1.09);
+}
+
+/* Dark circular icon badge overlapping bottom center of photo */
+.services-card__icon-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  margin-top: -34px;
+  border-radius: 50%;
+  background-color: #1d1d20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.services-card:hover .services-card__icon-badge {
+  border: 5px solid #fcdb66 !important;
+}
+
+.services-card__icon-badge svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+.services-card:hover .services-card__icon-badge,
+.services-card--active .services-card__icon-badge {
+  transform: translateY(-3px);
+  border-color: rgba(252, 219, 103, 0.45);
+}
+
+.services-card__title {
+  margin: 22px 0 0;
+  max-width: 190px;
+  color: #f4f4f4;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   Pagination Dots
+   ============================================================ */
+.services-section__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 38px;
+}
+
+.services-section__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #7d7d82;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.services-section__dot:hover,
+.services-section__dot:focus-visible {
+  background-color: #fcdb67;
+  outline: none;
+}
+
+.services-section__dot--active {
+  background-color: #fcdb67;
+  transform: scale(1.18);
+}
+
+@keyframes svc-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .services-section__eyebrow-icon,
+  .services-section__sphere {
+    animation: none;
+  }
+
+  .services-section__track {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Responsive Breakpoints
+   ============================================================ */
+@media (max-width: 1100px) {
+  .services-section {
+    padding: 40px 28px 80px;
+  }
+
+  .services-section__panel {
+    padding: 70px 44px 54px;
+  }
+
+  .services-section__sphere {
+    width: 176px;
+    height: 176px;
+    top: -86px;
+    left: -52px;
+  }
+
+  .services-section__grid {
+    --svc-visible: 2;
+  }
+}
+
+@media (max-width: 780px) {
+  .services-section__header {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .services-section__header-right {
+    justify-self: start;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-section {
+    padding: 12px 16px 72px;
+  }
+
+  .services-section__panel {
+    padding: 56px 20px 40px;
+    border-radius: 18px;
+  }
+
+  .services-section__sphere {
+    width: 120px;
+    height: 120px;
+    top: -58px;
+    left: -36px;
+  }
+
+  .services-section__wireframe {
+    width: 130px;
+    height: 115px;
+  }
+
+  .services-section__grid {
+    --svc-visible: 1;
+  }
+
+  .services-card {
+    border-right: none;
+    padding: 34px 20px 30px;
+  }
+
+  .services-card__img-wrap {
+    width: 180px;
+  }
+}

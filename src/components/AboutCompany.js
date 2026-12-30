@@ -1,9 +1,12 @@
-import { createElement as h } from 'react'
+import { createElement as h, useEffect, useRef, useState } from 'react'
 import coilImg from '../assets/about-coil.png'
 import curlyArrowImg from '../assets/about-curly-arrow.png'
 import flutedHandImg from '../assets/about-fluted-hand.jpg'
 import teamPortraitImg from '../assets/about-creative-director.jpg'
 import './AboutCompany.css'
+
+const EXPERIENCE_TARGET = 30
+const COUNTER_DURATION_MS = 1600
 
 const FEATURES = [
   {
@@ -145,43 +148,66 @@ function DotsClusterIcon() {
   )
 }
 
-function RibbedDomeDecoration() {
-  return h(
-    'svg',
-    {
-      className: 'about-company__ribbed-dome',
-      viewBox: '0 0 240 160',
-      fill: 'none',
-      'aria-hidden': 'true',
-    },
-    h(
-      'defs',
-      null,
-      h(
-        'linearGradient',
-        { id: 'ac-fin-grad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
-        h('stop', { offset: '0%', stopColor: '#76767a' }),
-        h('stop', { offset: '55%', stopColor: '#2c2c2f' }),
-        h('stop', { offset: '100%', stopColor: '#0e0e0f' }),
-      ),
-    ),
-    h('path', {
-      d: 'M-20 170 C-20 65, 58 20, 128 24 C178 27, 212 82, 224 170 Z',
-      fill: '#121214',
-    }),
-    ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) =>
-      h('path', {
-        key: i,
-        d: `M${-10 + i * 24} 170 C${-2 + i * 20} ${74 + i * 4}, ${30 + i * 20} ${28 + i * 4}, ${68 + i * 20} ${24 + i * 7} C${96 + i * 16} ${52 + i * 4}, ${106 + i * 15} 105, ${102 + i * 16} 170`,
-        stroke: 'url(#ac-fin-grad)',
-        strokeWidth: 7 - i * 0.4,
-        opacity: 0.78 - i * 0.06,
-      }),
-    ),
-  )
-}
-
 function AboutCompany() {
+  const [experienceNode, setExperienceNode] = useState(null)
+  const hasAnimatedRef = useRef(false)
+  const [experienceCount, setExperienceCount] = useState(0)
+
+  useEffect(() => {
+    const node = experienceNode
+    if (!node) return undefined
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      hasAnimatedRef.current = true
+      const id = window.requestAnimationFrame(() =>
+        setExperienceCount(EXPERIENCE_TARGET),
+      )
+      return () => window.cancelAnimationFrame(id)
+    }
+
+    let rafId = 0
+
+    const startCounter = () => {
+      if (hasAnimatedRef.current) return
+      hasAnimatedRef.current = true
+
+      const startTime = performance.now()
+      const step = (now) => {
+        const elapsed = now - startTime
+        const progress = Math.min(elapsed / COUNTER_DURATION_MS, 1)
+        const eased = 1 - Math.pow(1 - progress, 3)
+        setExperienceCount(Math.round(eased * EXPERIENCE_TARGET))
+
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step)
+        }
+      }
+
+      rafId = window.requestAnimationFrame(step)
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startCounter()
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 },
+    )
+
+    observer.observe(node)
+
+    return () => {
+      observer.disconnect()
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [experienceNode])
+
   return h(
     'section',
     {
@@ -202,9 +228,6 @@ function AboutCompany() {
       className: 'about-company__coil',
     }),
 
-    /* Bottom-left peeking ribbed 3D dome */
-    h(RibbedDomeDecoration, null),
-
     h(
       'div',
       { className: 'about-company__container' },
@@ -216,31 +239,69 @@ function AboutCompany() {
         h(
           'div',
           { className: 'about-company__media' },
-          h('div', { className: 'about-company__glow', 'aria-hidden': 'true' }),
           h(
             'div',
             { className: 'about-company__collage' },
 
-            /* Left Half-Circle with golden crescent arc */
+            /* Left Column: Yellow Crescent Photo + 30+ Years Experience Counter */
             h(
               'div',
-              { className: 'about-company__left-half' },
-              h('span', {
-                className: 'about-company__left-arc',
-                'aria-hidden': 'true',
-              }),
+              { className: 'about-company__left-col' },
+              h('div', { className: 'about-company__glow', 'aria-hidden': 'true' }),
               h(
-                'figure',
-                { className: 'about-company__left-frame' },
+                'div',
+                { className: 'about-company__left-half' },
+                h('span', {
+                  className: 'about-company__left-arc',
+                  'aria-hidden': 'true',
+                }),
+                h(
+                  'figure',
+                  { className: 'about-company__left-frame' },
+                  h('img', {
+                    src: flutedHandImg,
+                    alt: 'Hand silhouetted behind warm golden fluted glass representing creative vision',
+                    width: 600,
+                    height: 800,
+                    loading: 'lazy',
+                    decoding: 'async',
+                    className: 'about-company__photo about-company__photo--glass',
+                  }),
+                ),
+              ),
+
+              /* Floating curly yellow loop arrow + animated 30+ Years of Experience */
+              h(
+                'div',
+                {
+                  ref: setExperienceNode,
+                  className: 'about-company__experience',
+                },
                 h('img', {
-                  src: flutedHandImg,
-                  alt: 'Hand silhouetted behind warm golden fluted glass representing creative vision',
-                  width: 600,
-                  height: 800,
+                  src: curlyArrowImg,
+                  alt: '',
+                  'aria-hidden': 'true',
+                  width: 81,
+                  height: 79,
                   loading: 'lazy',
                   decoding: 'async',
-                  className: 'about-company__photo about-company__photo--glass',
+                  className: 'about-company__curly-arrow',
                 }),
+                h(
+                  'p',
+                  {
+                    className: 'about-company__exp-number',
+                    'aria-label': `${EXPERIENCE_TARGET}+`,
+                  },
+                  h('span', { 'aria-hidden': 'true' }, `${experienceCount}+`),
+                ),
+                h(
+                  'p',
+                  { className: 'about-company__exp-label' },
+                  'Years of',
+                  h('br', null),
+                  'Experience',
+                ),
               ),
             ),
 
@@ -275,30 +336,6 @@ function AboutCompany() {
                   }),
                 ),
               ),
-            ),
-          ),
-
-          /* Floating curly yellow loop arrow + 30+ Years of Experience */
-          h(
-            'div',
-            { className: 'about-company__experience' },
-            h('img', {
-              src: curlyArrowImg,
-              alt: '',
-              'aria-hidden': 'true',
-              width: 81,
-              height: 79,
-              loading: 'lazy',
-              decoding: 'async',
-              className: 'about-company__curly-arrow',
-            }),
-            h('p', { className: 'about-company__exp-number' }, '30+'),
-            h(
-              'p',
-              { className: 'about-company__exp-label' },
-              'Years of',
-              h('br', null),
-              'Experience',
             ),
           ),
         ),
