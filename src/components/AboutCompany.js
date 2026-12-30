@@ -239,7 +239,6 @@ function AboutCompany() {
         h(
           'div',
           { className: 'about-company__media' },
-          h('div', { className: 'about-company__glow', 'aria-hidden': 'true' }),
           h(
             'div',
             { className: 'about-company__collage' },
@@ -248,6 +247,7 @@ function AboutCompany() {
             h(
               'div',
               { className: 'about-company__left-col' },
+              h('div', { className: 'about-company__glow', 'aria-hidden': 'true' }),
               h(
                 'div',
                 { className: 'about-company__left-half' },

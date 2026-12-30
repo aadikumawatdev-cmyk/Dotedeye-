@@ -1,0 +1,167 @@
+.project-cta {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #030303;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.project-cta *,
+.project-cta *::before,
+.project-cta *::after {
+  box-sizing: border-box;
+}
+
+/* Flowing curved silk ribbons matching the Footer aesthetic */
+.project-cta__waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.project-cta__container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 94px 32px;
+}
+
+/* Bold Uppercase Display Heading */
+.project-cta__heading {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(2.25rem, 5.2vw, 4.65rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.project-cta__line {
+  display: block;
+}
+
+.project-cta__line--top {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.24em;
+}
+
+.project-cta__dash {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.72em;
+  height: 0.1em;
+  background-color: #ffffff;
+  border-radius: 1px;
+  transform: translateY(-0.02em);
+}
+
+/* Circular Warm Yellow Brand Emblem Button */
+.project-cta__badge {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  background-color: #fcdb67;
+  text-decoration: none;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-cta__mark {
+  display: block;
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-cta__badge:hover,
+.project-cta__badge:focus-visible {
+  background-color: #ffe37d;
+  transform: scale(1.06);
+  box-shadow: 0 0 46px rgba(252, 219, 103, 0.28);
+  outline: none;
+}
+
+.project-cta__badge:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 6px;
+}
+
+.project-cta__badge:hover .project-cta__mark,
+.project-cta__badge:focus-visible .project-cta__mark {
+  transform: rotate(32deg) scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-cta__badge,
+  .project-cta__mark {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Responsive Breakpoints
+   ============================================================ */
+@media (max-width: 960px) {
+  .project-cta__container {
+    padding: 72px 28px;
+    gap: 32px;
+  }
+
+  .project-cta__badge {
+    width: 128px;
+    height: 128px;
+  }
+
+  .project-cta__mark {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-cta__container {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 58px 20px;
+    gap: 28px;
+  }
+
+  .project-cta__heading {
+    font-size: clamp(1.9rem, 9vw, 2.75rem);
+  }
+
+  .project-cta__badge {
+    width: 108px;
+    height: 108px;
+  }
+
+  .project-cta__mark {
+    width: 54px;
+    height: 54px;
+  }
+}

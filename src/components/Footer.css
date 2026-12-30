@@ -4,11 +4,9 @@
   margin-top: auto;
   overflow: hidden;
   background-color: #030303;
-  background-image: radial-gradient(
-    ellipse 70% 80% at 45% 25%,
-    rgba(255, 255, 255, 0.045) 0%,
-    rgba(0, 0, 0, 0) 70%
-  );
+  background-image: radial-gradient(ellipse 70% 80% at 45% 25%,
+      rgba(255, 255, 255, 0.045) 0%,
+      rgba(0, 0, 0, 0) 70%);
   color: #f4f4f4;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
     sans-serif;
@@ -41,19 +39,15 @@
   height: 268px;
   border-radius: 50%;
   background:
-    repeating-linear-gradient(
-      -42deg,
+    repeating-linear-gradient(-42deg,
       rgba(255, 255, 255, 0.055) 0px,
       rgba(255, 255, 255, 0.055) 9px,
       rgba(0, 0, 0, 0.72) 9px,
-      rgba(0, 0, 0, 0.72) 20px
-    ),
-    radial-gradient(
-      circle at 38% 30%,
+      rgba(0, 0, 0, 0.72) 20px),
+    radial-gradient(circle at 38% 30%,
       #252525 0%,
       #0c0c0c 58%,
-      #030303 100%
-    );
+      #030303 100%);
   box-shadow: inset -18px -18px 42px rgba(0, 0, 0, 0.9),
     inset 6px 8px 18px rgba(255, 255, 255, 0.04);
   pointer-events: none;
@@ -125,7 +119,7 @@
 
 .dotedeye-footer__social-btn:hover,
 .dotedeye-footer__social-btn:focus-visible {
-  background-color: #9e8c4e;
+  background-color: #fcdb66;
   color: #0b0b0b;
   transform: translateY(-2px);
   outline: none;
@@ -191,7 +185,7 @@
   font-style: normal;
 }
 
-.dotedeye-footer__contact-group + .dotedeye-footer__contact-group {
+.dotedeye-footer__contact-group+.dotedeye-footer__contact-group {
   margin-top: 24px;
 }
 
@@ -263,7 +257,7 @@
 
 .dotedeye-footer__scroll-top:hover,
 .dotedeye-footer__scroll-top:focus-visible {
-  background-color: #b49f58;
+  background-color: #fcdb66;
   transform: translateY(-2px);
   outline: none;
 }

@@ -59,6 +59,20 @@ export function buildBreadcrumbSchema(items) {
   }
 }
 
+export function buildFaqSchema(faqs) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  }
+}
+
 export function applyPageSeo({
   title,
   description,
