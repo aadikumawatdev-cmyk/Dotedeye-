@@ -9,15 +9,15 @@ const COMPANY_LINKS = [
 ]
 
 const CONTACT_INFO = {
-  addressLine1: '130/B alexon market street',
-  addressLine2: 'Sandigo - USA',
-  email: 'info.theme@gmail.com',
+  addressLine1: 'DotedEye Web Technology, Office No. 450, Sunny Mart, New Aatish Market, Mansarovar, Jaipur, Rajasthan 302020',
+  // addressLine2: '',
+  email: 'info@dotedeye.com',
 }
 
 const SOCIAL_LINKS = [
   {
     name: 'Facebook',
-    href: '#facebook',
+    href: 'https://www.facebook.com/dotedeyewebtechnology/',
     icon: () =>
       h(
         'svg',
@@ -35,7 +35,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'YouTube',
-    href: '#youtube',
+    href: 'https://www.youtube.com/@dotedeye',
     icon: () =>
       h(
         'svg',
@@ -52,26 +52,26 @@ const SOCIAL_LINKS = [
       ),
   },
   {
-    name: 'LinkedIn',
-    href: '#linkedin',
+    name: 'WhatsApp',
+    href: 'https://api.whatsapp.com/send/?phone=%2B919549865124&text&type=phone_number&app_absent=0',
     icon: () =>
       h(
         'svg',
         {
-          width: 14,
-          height: 14,
+          width: 15,
+          height: 15,
           viewBox: '0 0 24 24',
           fill: 'currentColor',
           'aria-hidden': 'true',
         },
         h('path', {
-          d: 'M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z',
+          d: 'M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.76 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2ZM12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.16 12.04 20.16C10.56 20.16 9.11 19.76 7.85 19L7.55 18.82L4.43 19.64L5.26 16.6L5.06 16.29C4.24 14.98 3.8 13.46 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67ZM8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7.01 8.49 7.01 9.7C7.01 10.91 7.89 12.08 8.01 12.24C8.14 12.4 9.73 14.87 12.17 15.92C14.21 16.8 14.63 16.62 15.07 16.58C15.51 16.54 16.49 16 16.69 15.43C16.89 14.87 16.89 14.38 16.83 14.28C16.77 14.18 16.6 14.12 16.35 14C16.1 13.87 14.89 13.28 14.66 13.2C14.43 13.11 14.27 13.07 14.11 13.32C13.94 13.57 13.47 14.12 13.33 14.28C13.19 14.45 13.04 14.47 12.79 14.34C12.54 14.22 11.74 13.95 10.79 13.11C10.05 12.45 9.55 11.63 9.41 11.38C9.27 11.13 9.4 11 9.52 10.88C9.63 10.77 9.77 10.59 9.89 10.44C10.01 10.3 10.06 10.19 10.14 10.03C10.22 9.86 10.18 9.72 10.12 9.6C10.06 9.47 9.56 8.26 9.36 7.77C9.16 7.29 8.95 7.35 8.8 7.34C8.66 7.33 8.53 7.33 8.53 7.33Z',
         }),
       ),
   },
   {
     name: 'Instagram',
-    href: '#instagram',
+    href: 'https://www.instagram.com/dotedeyewebtechnology/',
     icon: () =>
       h(
         'svg',
@@ -276,6 +276,7 @@ function Footer() {
                   href: social.href,
                   className: 'dotedeye-footer__social-btn',
                   'aria-label': social.name,
+                  'data-tooltip': social.name,
                   target: '_blank',
                   rel: 'noreferrer',
                 },

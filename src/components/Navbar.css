@@ -45,14 +45,11 @@
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  background-color: #ffffff;
-  padding: 6px 12px;
-  border-radius: 8px;
   flex-shrink: 0;
 }
 
 .navbar-logo {
-  height: 36px;
+  height: 60px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -228,9 +225,6 @@
 
 .side-panel-logo-wrap {
   display: inline-block;
-  background-color: #ffffff;
-  padding: 8px 14px;
-  border-radius: 8px;
   margin-bottom: 32px;
 }
 
@@ -409,12 +403,18 @@
   }
 
   .navbar-logo {
-    height: 30px;
+    height: 50px;
   }
 
   .navbar-cta {
-    padding: 9px 14px;
-    font-size: 13px;
+    padding: 8px 14px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .navbar-cta-icon {
+    width: 14px;
+    height: 14px;
   }
 
   .side-panel {
@@ -433,7 +433,7 @@
   }
 
   .navbar-logo {
-    height: 24px;
+    height: 40px;
   }
 
   .navbar-actions {
@@ -441,7 +441,13 @@
   }
 
   .navbar-cta {
-    padding: 7px 12px;
-    font-size: 12px;
+    padding: 6px 11px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .navbar-cta-icon {
+    width: 12px;
+    height: 12px;
   }
 }

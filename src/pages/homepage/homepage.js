@@ -7,6 +7,9 @@ import brandGitlab from '../../assets/brand-gitlab.png'
 import brandDarkhorse from '../../assets/brand-darkhorse.png'
 import aboutDirector from '../../assets/about-director.png'
 import awardWreath from '../../assets/award-wreath.png'
+import processCoil from '../../assets/process-coil.png'
+import processGlow from '../../assets/process-glow.png'
+import testimonialQuote from '../../assets/testimonial-quote.png'
 import './homepage.css'
 
 const h = React.createElement
@@ -18,6 +21,98 @@ const BRAND_LOGOS = [
   { src: brandSimpligo, alt: 'SimpliGO' },
   { src: brandGitlab, alt: 'GitLab' },
 ]
+
+const TESTIMONIALS = [
+  {
+    rating: '5',
+    text: 'At Dotedeye, they did not just run SEO campaigns—they built our organic authority and doubled qualified leads in six months. Their team makes growth measurable and predictable.',
+    name: 'David T. Alex',
+    role: 'MARKETING DIRECTOR — FINTECH CO',
+    avatar:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+  },
+  {
+    rating: '4.5',
+    stars: 4.5,
+    text: 'Our search rankings jumped to page one for 40+ high-intent keywords. Dotedeye combines technical SEO precision with conversion-focused content that actually drives revenue.',
+    name: 'Elena Rostova',
+    role: 'FOUNDER — CLOUDFLOW SAAS',
+    avatar:
+      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
+  },
+  {
+    rating: '5',
+    text: 'From paid search to full-funnel analytics, Dotedeye transformed our digital acquisition cost. Transparent reporting, fast execution, and real ROI every single month.',
+    name: 'Marcus Vance',
+    role: 'VP GROWTH — RETAILHUB',
+    avatar:
+      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80',
+  },
+]
+
+const PROCESS_STEPS = [
+  {
+    step: 'Step 01',
+    title: 'SEO Audit & Discovery',
+    desc: 'Deep technical crawl, competitor benchmarking, and high-intent keyword mapping.',
+    icon: 'audit',
+  },
+  {
+    step: 'Step 02',
+    title: 'Planning & Strategy',
+    desc: 'Custom organic & paid growth roadmap tailored to your revenue goals.',
+    icon: 'strategy',
+  },
+  {
+    step: 'Step 03',
+    title: 'Content & Campaigns',
+    desc: 'High-converting SEO content, authority backlinks, and targeted ad execution.',
+    icon: 'content',
+    active: true,
+  },
+  {
+    step: 'Step 04',
+    title: 'Tracking & Scaling',
+    desc: 'Live ROI dashboards, conversion optimization, and continuous ranking growth.',
+    icon: 'delivery',
+  },
+]
+
+function ProcessIcon({ type }) {
+  if (type === 'audit') {
+    return h(
+      'svg',
+      { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', 'aria-hidden': 'true' },
+      h('rect', { x: '4', y: '3', width: '16', height: '18', rx: '2' }),
+      h('path', { d: 'M8 8h8M8 12h5M8 16h3' }),
+      h('circle', { cx: '16', cy: '15', r: '2.5' })
+    )
+  }
+  if (type === 'strategy') {
+    return h(
+      'svg',
+      { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', 'aria-hidden': 'true' },
+      h('circle', { cx: '12', cy: '12', r: '8' }),
+      h('path', { d: 'M4 12h16M12 4a12 12 0 0 1 0 16M12 4a12 12 0 0 0 0 16' })
+    )
+  }
+  if (type === 'content') {
+    return h(
+      'svg',
+      { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', 'aria-hidden': 'true' },
+      h('path', { d: 'M12 19l7-7 3 3-7 7-3-3z' }),
+      h('path', { d: 'M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z' }),
+      h('circle', { cx: '11', cy: '11', r: '2' })
+    )
+  }
+  return h(
+    'svg',
+    { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', 'aria-hidden': 'true' },
+    h('circle', { cx: '12', cy: '8', r: '4' }),
+    h('path', { d: 'M5 20a7 7 0 0 1 14 0' }),
+    h('path', { d: 'M12 2v2M19 8h2M3 8h2' })
+  )
+}
 
 const EXPERTS = [
   {
@@ -290,6 +385,33 @@ function HomePage() {
   const dragState = useRef({ isDown: false, startX: 0, scrollLeft: 0 })
   const expertsRef = useRef(null)
   const expertsDragState = useRef({ isDown: false, startX: 0, scrollLeft: 0 })
+  const testimonialsRef = useRef(null)
+  const testimonialsDragState = useRef({ isDown: false, startX: 0, scrollLeft: 0 })
+
+  const handleTestimonialsMouseDown = (e) => {
+    const el = testimonialsRef.current
+    if (!el) return
+    testimonialsDragState.current = {
+      isDown: true,
+      startX: e.pageX - el.offsetLeft,
+      scrollLeft: el.scrollLeft,
+    }
+    el.classList.add('dragging')
+  }
+
+  const handleTestimonialsMouseUpOrLeave = () => {
+    testimonialsDragState.current.isDown = false
+    if (testimonialsRef.current) testimonialsRef.current.classList.remove('dragging')
+  }
+
+  const handleTestimonialsMouseMove = (e) => {
+    const el = testimonialsRef.current
+    if (!testimonialsDragState.current.isDown || !el) return
+    e.preventDefault()
+    const x = e.pageX - el.offsetLeft
+    const walk = (x - testimonialsDragState.current.startX) * 1.4
+    el.scrollLeft = testimonialsDragState.current.scrollLeft - walk
+  }
   const countersRef = useRef(null)
   const [counts, setCounts] = useState({ projects: 0, brands: 0 })
   const hasAnimatedCounts = useRef(false)
@@ -871,6 +993,203 @@ function HomePage() {
                   stroke: 'currentColor',
                   strokeWidth: '2',
                 })
+              )
+            )
+          )
+        )
+      )
+    ),
+    h(
+      'section',
+      { className: 'process-section', id: 'process' },
+      h('img', {
+        src: processGlow,
+        alt: '',
+        className: 'process-glow-img',
+        'aria-hidden': 'true',
+      }),
+      h('img', {
+        src: processCoil,
+        alt: '',
+        className: 'process-coil-img',
+        'aria-hidden': 'true',
+      }),
+      h(
+        'div',
+        { className: 'process-container' },
+        h(
+          'div',
+          { className: 'process-header' },
+          h(
+            'div',
+            { className: 'services-eyebrow' },
+            h(EyebrowAsterisk),
+            h('span', null, 'How It Work')
+          ),
+          h(
+            'h2',
+            { className: 'process-heading' },
+            'Our standard Working',
+            h('br'),
+            'Thinking Process'
+          )
+        ),
+        h(
+          'div',
+          { className: 'process-grid' },
+          PROCESS_STEPS.map((item) =>
+            h(
+              'div',
+              {
+                key: item.step,
+                className: `process-step-col ${item.active ? 'active' : ''}`,
+              },
+              h('span', { className: 'process-step-label' }, item.step),
+              h(
+                'div',
+                { className: 'process-timeline-row' },
+                h('span', { className: 'process-timeline-dot' })
+              ),
+              h(
+                'article',
+                { className: 'process-card' },
+                h(
+                  'div',
+                  { className: 'process-card-icon' },
+                  h(ProcessIcon, { type: item.icon })
+                ),
+                h('h3', { className: 'process-card-title' }, item.title),
+                h('p', { className: 'process-card-desc' }, item.desc)
+              )
+            )
+          )
+        )
+      )
+    ),
+    h(
+      'section',
+      { className: 'testimonials-section', id: 'testimonials' },
+      h(
+        'div',
+        { className: 'testimonials-container' },
+        h(
+          'div',
+          { className: 'testimonials-header' },
+          h(
+            'div',
+            null,
+            h(
+              'div',
+              { className: 'services-eyebrow' },
+              h(EyebrowAsterisk),
+              h('span', null, 'Client Testimonials')
+            ),
+            h(
+              'h2',
+              { className: 'testimonials-heading' },
+              'See Why Our Clients Keep',
+              h('br'),
+              'Coming Back'
+            )
+          ),
+          h(
+            'a',
+            { href: '#contact', className: 'hero-learn-btn' },
+            h('span', null, 'View More'),
+            h(
+              'span',
+              { className: 'hero-learn-dots', 'aria-hidden': 'true' },
+              h('span'),
+              h('span'),
+              h('span')
+            )
+          )
+        ),
+        h(
+          'div',
+          {
+            ref: testimonialsRef,
+            className: 'testimonials-slider',
+            'aria-label': 'Client testimonials slider',
+            onMouseDown: handleTestimonialsMouseDown,
+            onMouseUp: handleTestimonialsMouseUpOrLeave,
+            onMouseLeave: handleTestimonialsMouseUpOrLeave,
+            onMouseMove: handleTestimonialsMouseMove,
+          },
+          h(
+            'div',
+            { className: 'testimonials-track' },
+            TESTIMONIALS.map((item) =>
+              h(
+                'article',
+                { key: item.name, className: 'testimonial-card' },
+                h(
+                  'div',
+                  { className: 'testimonial-rating' },
+                  // h('span', { className: 'testimonial-rating-num' }, item.rating),
+                  h(
+                    'div',
+                    { className: 'testimonial-stars', 'aria-label': `${item.rating} out of 5 stars` },
+                    Array.from({ length: 5 }).map((_, idx) => {
+                      const isHalf = item.stars && idx === Math.floor(item.stars)
+                      if (isHalf) {
+                        return h(
+                          'svg',
+                          { key: idx, viewBox: '0 0 20 20', 'aria-hidden': 'true' },
+                          h(
+                            'defs',
+                            null,
+                            h(
+                              'linearGradient',
+                              { id: `half-star-${item.name.replace(/\s+/g, '-')}` },
+                              h('stop', { offset: '50%', stopColor: '#f8d568' }),
+                              h('stop', { offset: '50%', stopColor: 'rgba(255,255,255,0.2)' })
+                            )
+                          ),
+                          h('path', {
+                            d: 'M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.1l-4.94 2.62.94-5.51-4-3.9 5.53-.8L10 1.5z',
+                            fill: `url(#half-star-${item.name.replace(/\s+/g, '-')})`,
+                          })
+                        )
+                      }
+                      return h(
+                        'svg',
+                        { key: idx, viewBox: '0 0 20 20', fill: '#f8d568', 'aria-hidden': 'true' },
+                        h('path', {
+                          d: 'M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.1l-4.94 2.62.94-5.51-4-3.9 5.53-.8L10 1.5z',
+                        })
+                      )
+                    })
+                  )
+                ),
+                h('p', { className: 'testimonial-text' }, item.text),
+                h('div', { className: 'testimonial-divider' }),
+                h(
+                  'div',
+                  { className: 'testimonial-footer' },
+                  h(
+                    'div',
+                    { className: 'testimonial-author' },
+                    h('img', {
+                      src: item.avatar,
+                      alt: item.name,
+                      className: 'testimonial-avatar',
+                      draggable: false,
+                    }),
+                    h(
+                      'div',
+                      null,
+                      h('h3', { className: 'testimonial-name' }, item.name),
+                      h('p', { className: 'testimonial-role' }, item.role)
+                    )
+                  ),
+                  h('img', {
+                    src: testimonialQuote,
+                    alt: '',
+                    className: 'testimonial-quote-icon',
+                    'aria-hidden': 'true',
+                  })
+                )
               )
             )
           )
