@@ -43,45 +43,18 @@ function SparkAsteriskIcon() {
     'svg',
     {
       className: 'services-section__eyebrow-icon',
-      width: 15,
-      height: 15,
+      width: 16,
+      height: 16,
       viewBox: '0 0 24 24',
-      fill: 'currentColor',
+      fill: 'none',
       'aria-hidden': 'true',
     },
-    h('rect', { x: 9.6, y: 1.5, width: 4.8, height: 21, rx: 0.6 }),
-    h('rect', {
-      x: 9.6,
-      y: 1.5,
-      width: 4.8,
-      height: 21,
-      rx: 0.6,
-      transform: 'rotate(60 12 12)',
+    h('path', {
+      d: 'M12 1V23M1 12H23M4.22 4.22L19.78 19.78M19.78 4.22L4.22 19.78',
+      stroke: '#F8D568',
+      strokeWidth: 2.4,
+      strokeLinecap: 'round',
     }),
-    h('rect', {
-      x: 9.6,
-      y: 1.5,
-      width: 4.8,
-      height: 21,
-      rx: 0.6,
-      transform: 'rotate(120 12 12)',
-    }),
-  )
-}
-
-function DotsClusterIcon() {
-  return h(
-    'svg',
-    {
-      width: 13,
-      height: 13,
-      viewBox: '0 0 16 16',
-      fill: 'currentColor',
-      'aria-hidden': 'true',
-    },
-    h('circle', { cx: 6, cy: 4.5, r: 1.4 }),
-    h('circle', { cx: 10.8, cy: 8, r: 1.4 }),
-    h('circle', { cx: 6, cy: 11.5, r: 1.4 }),
   )
 }
 
@@ -304,15 +277,17 @@ function ServicesSection({
             ),
             h(
               'a',
-              { href: ctaHref, className: 'services-section__cta' },
+              { href: ctaHref, className: 'hero-learn-btn' },
               h('span', null, ctaLabel),
               h(
                 'span',
                 {
-                  className: 'services-section__cta-dot-circle',
+                  className: 'hero-learn-dots',
                   'aria-hidden': 'true',
                 },
-                h(DotsClusterIcon, null),
+                h('span'),
+                h('span'),
+                h('span'),
               ),
             ),
           ),

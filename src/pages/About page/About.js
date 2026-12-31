@@ -197,7 +197,9 @@ function About() {
   usePageSeo(ABOUT_SEO_CONFIG)
 
   const [openLeftFaqId, setOpenLeftFaqId] = useState(ABOUT_FAQS[0].id)
-  const [openRightFaqId, setOpenRightFaqId] = useState(null)
+  const [openRightFaqId, setOpenRightFaqId] = useState(
+    ABOUT_FAQS[ABOUT_FAQS.length - 1].id,
+  )
 
   const midpoint = Math.ceil(ABOUT_FAQS.length / 2)
   const leftFaqs = ABOUT_FAQS.slice(0, midpoint)

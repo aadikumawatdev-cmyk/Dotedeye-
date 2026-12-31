@@ -80,19 +80,20 @@
 .services-section__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   margin: 0 0 14px;
-  color: #f4f4f4;
-  font-size: 13.5px;
-  font-weight: 500;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 
 .services-section__eyebrow-icon {
-  color: #fcdb67;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   transform-origin: center;
-  animation: svc-spin-slow 6s linear infinite;
+  animation: svc-spin-left 6s linear infinite;
   will-change: transform;
 }
 
@@ -147,75 +148,7 @@
   line-height: 1.65;
 }
 
-/* Primary pill button matching More About Us hover sweep */
-.services-section__cta {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  padding: 7px 7px 7px 30px;
-  border: 1px solid #fcdb67;
-  border-radius: 999px;
-  background-color: #fcdb67;
-  color: #111111;
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.32s ease, border-color 0.32s ease, transform 0.25s ease;
-}
-
-.services-section__cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: #0e0e0f;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 0;
-}
-
-.services-section__cta>span {
-  position: relative;
-  z-index: 1;
-}
-
-.services-section__cta-dot-circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #0e0e0f;
-  color: #ffffff;
-  transition:
-    background-color 0.32s ease,
-    color 0.32s ease,
-    transform 0.32s ease;
-}
-
-.services-section__cta:hover,
-.services-section__cta:focus-visible {
-  color: #ffffff;
-  border-color: #fcdb67;
-  /* transform: translateY(-2px); */
-  outline: none;
-}
-
-.services-section__cta:hover::before,
-.services-section__cta:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.services-section__cta:hover .services-section__cta-dot-circle,
-.services-section__cta:focus-visible .services-section__cta-dot-circle {
-  background-color: #fcdb67;
-  color: #111111;
-  transform: rotate(90deg);
-}
+/* Button visual & hover styles come directly from Home page .hero-learn-btn */
 
 /* ============================================================
    4-Column Smooth Sliding Services Swiper
@@ -386,6 +319,16 @@
 .services-section__dot--active {
   background-color: #fcdb67;
   transform: scale(1.18);
+}
+
+@keyframes svc-spin-left {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes svc-spin-slow {

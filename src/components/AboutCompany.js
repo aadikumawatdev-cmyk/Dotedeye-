@@ -31,25 +31,14 @@ function SparkAsteriskIcon() {
       width: 16,
       height: 16,
       viewBox: '0 0 24 24',
-      fill: 'currentColor',
+      fill: 'none',
       'aria-hidden': 'true',
     },
-    h('rect', { x: 9.6, y: 1.5, width: 4.8, height: 21, rx: 0.6 }),
-    h('rect', {
-      x: 9.6,
-      y: 1.5,
-      width: 4.8,
-      height: 21,
-      rx: 0.6,
-      transform: 'rotate(60 12 12)',
-    }),
-    h('rect', {
-      x: 9.6,
-      y: 1.5,
-      width: 4.8,
-      height: 21,
-      rx: 0.6,
-      transform: 'rotate(120 12 12)',
+    h('path', {
+      d: 'M12 1V23M1 12H23M4.22 4.22L19.78 19.78M19.78 4.22L4.22 19.78',
+      stroke: '#F8D568',
+      strokeWidth: 2.4,
+      strokeLinecap: 'round',
     }),
   )
 }
@@ -129,22 +118,6 @@ function LightbulbGlowIcon() {
     h('path', { d: 'M38 20h3.5' }),
     h('path', { d: 'M10 30l2.5-2' }),
     h('path', { d: 'M38 30l-2.5-2' }),
-  )
-}
-
-function DotsClusterIcon() {
-  return h(
-    'svg',
-    {
-      width: 14,
-      height: 14,
-      viewBox: '0 0 16 16',
-      fill: 'currentColor',
-      'aria-hidden': 'true',
-    },
-    h('circle', { cx: 6, cy: 4.5, r: 1.4 }),
-    h('circle', { cx: 10.8, cy: 8, r: 1.4 }),
-    h('circle', { cx: 6, cy: 11.5, r: 1.4 }),
   )
 }
 
@@ -380,12 +353,14 @@ function AboutCompany() {
           ),
           h(
             'a',
-            { href: '#contact', className: 'about-company__cta' },
+            { href: '#contact', className: 'hero-learn-btn about-company__cta' },
             h('span', null, 'More About Us'),
             h(
               'span',
-              { className: 'about-company__cta-dot-circle', 'aria-hidden': 'true' },
-              h(DotsClusterIcon, null),
+              { className: 'hero-learn-dots', 'aria-hidden': 'true' },
+              h('span'),
+              h('span'),
+              h('span'),
             ),
           ),
         ),
